@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWARM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Inter", sans-serif; background: #58A0C8; color: #000; line-height: 1.4; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; background: rgba(88,160,200,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #000; }
+    .nav-logo { height: 42px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: #000; text-decoration: none; }
+    .nav-cta { background: #000; color: #FDF5AA !important; padding: 10px 24px; border-radius: 14px; font-weight: 700 !important; text-decoration: none; font-size: 14px; }
+
+    .hero-wrap { position: relative; min-height: 100vh; overflow: hidden; }
+    #mycelium-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; will-change: transform; }
+    .hero { position: relative; z-index: 1; min-height: 100vh; padding: 140px 64px 100px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .hero h1 { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; line-height: 1.05; letter-spacing: 0em; color: #000; margin-bottom: 32px; max-width: 760px; text-align: center; }
+    .hero h1 em { font-style: italic; color: #FDF5AA; }
+    .hero-btns { display: flex; gap: 16px; margin-bottom: 56px; flex-wrap: wrap; }
+    .btn-primary { background: #000; color: #FDF5AA; border: 2px solid #000; border-radius: 14px; padding: 16px 36px; font-size: 16px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; display: inline-block; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .btn-primary:hover { opacity: 0.8; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #000; border: 2px solid #000; border-radius: 14px; padding: 16px 36px; font-size: 16px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; }
+    .btn-outline:hover { background: rgba(0,0,0,0.06); transform: translateY(-2px); }
+
+    .about-section { background: #FDF5AA; padding: 140px 64px; border-top: 1px solid #000; border-bottom: 1px solid #000; text-align: center; }
+    .about-inner { max-width: 900px; margin: 0 auto; }
+    .about-block { display: flex; flex-direction: column; gap: 12px; }
+    .about-block-label { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; letter-spacing: 0em; line-height: 1.0; color: #000; margin: 0 auto; }
+    .about-block p { font-size: 20px; line-height: 1.65; color: #000; opacity: 0.7; white-space: pre-line; margin-top: 8px; }
+    .about-photo { margin-top: 64px; width: 100%; border-radius: 20px; border: 2px solid #000; overflow: hidden; }
+    .about-photo img { width: 100%; height: auto; display: block; }
+
+    .marquee-band { background: #000; color: #FDF5AA; padding: 20px 0; overflow: hidden; white-space: nowrap; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+    .marquee-inner { display: inline-block; animation: marquee 20s linear infinite; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .shift-section { background: #FDF5AA; padding: 120px 64px; text-align: center; }
+    .section-eyebrow { font-family: "Instrument Serif", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; text-align: center; }
+    .section-heading { font-family: "Instrument Serif", sans-serif; font-size: clamp(40px, 6vw, 72px); font-weight: 900; letter-spacing: 0em; color: #000; margin-bottom: 96px; text-align: center; }
+    .benefit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 96px; padding-bottom: 96px; border-bottom: 2px solid rgba(0,0,0,0.12); text-align: left; }
+    .benefit-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .benefit-row.reverse { direction: rtl; }
+    .benefit-row.reverse > * { direction: ltr; }
+    .benefit-num { font-family: "Instrument Serif", sans-serif; font-size: 80px; font-weight: 900; color: #000; opacity: 0.1; line-height: 1; margin-bottom: -16px; display: block; }
+    .benefit-name { font-family: "Instrument Serif", sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 20px; color: #000; }
+    .benefit-desc { font-size: 17px; color: #000; opacity: 0.65; line-height: 1.7; max-width: 420px; }
+    .benefit-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; border: 2px solid #000; display: block; }
+
+    .team-section { background: #58A0C8; padding: 120px 64px; border-top: 1px solid #000; border-bottom: 1px solid #000; text-align: center; }
+    .team-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 72px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .team-card { background: #FDF5AA; border: 2px solid #000; border-radius: 24px; overflow: hidden; }
+    .team-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #000; }
+    .team-card-body { padding: 36px; text-align: left; }
+    .team-card h3 { font-family: "Instrument Serif", sans-serif; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .team-role { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; margin-bottom: 20px; display: block; }
+    .team-card p { font-size: 15px; opacity: 0.7; line-height: 1.75; }
+
+    .pivot-section { background: #000; padding: 140px 64px; border-bottom: 1px solid #000; text-align: center; }
+    .pivot-section .pivot-eyebrow { font-family: "Instrument Serif", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #58A0C8; margin-bottom: 32px; display: block; }
+    .pivot-section h2 { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; line-height: 1.0; letter-spacing: 0em; color: #FDF5AA; max-width: 1000px; margin: 0 auto; }
+    .pivot-section h2 em { font-style: normal; color: #58A0C8; }
+    .pivot-section p { font-size: 20px; color: #FDF5AA; opacity: 0.6; margin-top: 40px; max-width: 900px; line-height: 1.65; margin-left: auto; margin-right: auto; }
+
+    .products-section { background: #FDF5AA; padding: 120px 64px; border-top: 1px solid #000; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+    .product-card { background: #58A0C8; border: 2px solid #000; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+    .product-img-wrap { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 1px solid #000; }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-img-wrap img.zoom-out { transform: scale(0.85); transform-origin: center center; }
+    .product-img-wrap.bg-white { background: #fff; }
+    .product-info { padding: 28px; flex: 1; text-align: left; }
+    .product-name { font-family: "Instrument Serif", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .product-desc { font-size: 15px; line-height: 1.65; opacity: 0.7; }
+
+    .cta-section { background: #000; padding: 160px 64px; text-align: center; border-top: 1px solid #000; }
+    .cta-section .section-eyebrow { color: #58A0C8; }
+    .cta-section h2 { font-family: "Instrument Serif", sans-serif; font-size: clamp(48px, 8vw, 96px); font-weight: 900; line-height: 1.0; letter-spacing: 0em; color: #FDF5AA; margin-bottom: 28px; }
+    .cta-section h2 .blue { color: #58A0C8; }
+    .cta-section p { font-size: 18px; color: #FDF5AA; opacity: 0.6; margin-bottom: 52px; line-height: 1.6; }
+    .btn-cta-large { display: inline-block; background: #FDF5AA; color: #000; border: 2px solid #000; border-radius: 14px; padding: 22px 64px; font-size: 18px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .btn-cta-large:hover { opacity: 0.85; transform: translateY(-2px); }
+    .nav-cta { transition: opacity 0.2s ease, transform 0.2s ease; }
+    .nav-cta:hover { opacity: 0.8; transform: translateY(-1px); }
+
+    footer { background: #FDF5AA; border-top: 1px solid #000; padding: 48px 64px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { height: 42px; width: auto; display: block; }
+    footer p { font-size: 13px; opacity: 0.5; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .hero { padding: 120px 24px 80px; }
+      .shift-section, .team-section, .products-section, .cta-section, .pivot-section, .about-section { padding: 80px 24px; }
+      .benefit-row { grid-template-columns: 1fr; gap: 32px; direction: ltr !important; }
+      .products-grid { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#"><img src="img/s35logo.png" alt="SWARM" class="nav-logo"></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#artist">The Artist</a>
+      <a href="#shift">The Shift</a>
+      <a href="#products">Products</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <canvas id="mycelium-canvas"></canvas>
+    <section class="hero">
+      <h1>The world was never ours to <em>control.</em></h1>
+      <div class="hero-btns">
+        <a href="https://www.schedule35.co?el=livewebsite&trafficsource=Warden" class="btn-primary">Explore Schedule35</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-block">
+        <span class="about-block-label">About The Warden</span>
+        <p>Before humans paved over everything, the world ran on something older. Beneath forests, rivers, and roots, a vast network connected all life.</p>
+        <p>At the center of it was one role: The Warden.</p>
+        <p>He manages what grows, what spreads, and what gets cut off. Because when one part of the system takes too much, everything else pays for it. This is the story of the man responsible for holding that line. And what happens when the system starts pushing back.</p>
+      </div>
+      <div class="about-photo">
+        <img src="img/thewarden.jpg" alt="The Warden">
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ARTIST -->
+  <section class="team-section" id="artist">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-eyebrow">The Person Behind It</p>
+      <h2 class="section-heading" style="margin-bottom:0">The Artist.</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="img/halswanson.jpg" alt="Hal Swanson">
+          <div class="team-card-body">
+            <h3>Hal Swanson</h3>
+            <span class="team-role">Director, Writer &amp; Actor</span>
+            <p>Hal Swanson is an independent director, writer, and actor. He works in animation, sound, and interactive storytelling. He creates immersive worlds of storytelling, blending natural phenomena with speculative fiction. SWARM is a serialized animated project by Swanson, which received much online attention for its unique visual style and storytelling. Swanson works independently on his projects, from start to finish, including writing, voice acting, and sound design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIVOT -->
+  <section class="pivot-section">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="pivot-eyebrow">The Research</span>
+      <h2>Backed by science.</h2>
+      <p>Research from institutions like Johns Hopkins University School of Medicine has shown that psilocybin produces measurable changes in brain connectivity and has been studied for its effects on mood, cognition, and emotional flexibility. Findings published in journals like JAMA Psychiatry report significant improvements in depressive symptoms under controlled conditions.</p>
+      <p>We didn't invent the mechanism. We built around it, with precise, consistent dosing for people who want to think differently and actually feel the shift.</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-band">
+    <div class="marquee-inner">
+      &#127812; Mental Clarity &nbsp;&#10022;&nbsp; Deeper Connections &nbsp;&#10022;&nbsp; Balances Mood &nbsp;&#10022;&nbsp; Creativity Boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      &#127812; Mental Clarity &nbsp;&#10022;&nbsp; Deeper Connections &nbsp;&#10022;&nbsp; Balances Mood &nbsp;&#10022;&nbsp; Creativity Boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- BENEFITS / THE SHIFT -->
+  <section class="shift-section" id="shift">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-eyebrow">What It Does</p>
+      <h2 class="section-heading">The Shift.</h2>
+      <div class="benefit-row">
+        <img class="benefit-img" src="img/focus.jpg" alt="Mental Clarity">
+        <div>
+          <span class="benefit-num">01</span>
+          <h3 class="benefit-name">Mental Clarity.</h3>
+          <p class="benefit-desc">Your brain feels organized. You're not rereading the same sentence five times. Your brain's nerve growth factor production gets a boost — like a personal trainer, minus the unsolicited advice.</p>
+        </div>
+      </div>
+      <div class="benefit-row reverse">
+        <img class="benefit-img" src="img/connection.jpg" alt="Deeper Connections">
+        <div>
+          <span class="benefit-num">02</span>
+          <h3 class="benefit-name">Deeper Connections.</h3>
+          <p class="benefit-desc">Less scrolling. More eye contact. A calmer nervous system means you can actually show up for the people that matter — without running on empty.</p>
+        </div>
+      </div>
+      <div class="benefit-row">
+        <img class="benefit-img" src="img/mood.jpg" alt="Emotional Balance">
+        <div>
+          <span class="benefit-num">03</span>
+          <h3 class="benefit-name">Emotional Balance.</h3>
+          <p class="benefit-desc">Your mood stays steady. Stress still shows up — it just doesn't run the room. You feel less like a browser with 47 tabs open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div style="max-width:900px;margin:0 auto">
+      <p class="section-eyebrow">The Real Deal</p>
+      <h2>The show is from imagination,<br>but the shrooms are <em><span class="blue">legit.</span></em></h2>
+      <p>Precisely dosed. Intentionally made. For people figuring it out in real time.</p>
+      <a href="https://www.schedule35.co?el=livewebsite&trafficsource=Warden" target="_blank" class="btn-cta-large">Explore Schedule35 &#8594;</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div style="max-width:1200px;margin:0 auto">
+      <p class="section-eyebrow" style="text-align:center">The Collection</p>
+      <h2 class="section-heading" style="text-align:center;margin-bottom:0">Meet the Products.</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img-wrap"><img src="img/capsules.jpg" alt="Capsules"></div>
+          <div class="product-info">
+            <div class="product-name">Capsules</div>
+            <p class="product-desc">Microdose and more. Precise. Measured. Consistent.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap"><img src="img/gummies.jpg" alt="Gummies"></div>
+          <div class="product-info">
+            <div class="product-name">Gummies</div>
+            <p class="product-desc">Deliciously approachable and easy to be consistent.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap bg-white"><img src="img/chocolates.jpg" alt="Chocolates" class="zoom-out"></div>
+          <div class="product-info">
+            <div class="product-name">Chocolates</div>
+            <p class="product-desc">Made for shared moments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="#"><img src="img/s35logo.png" alt="SWARM" class="footer-logo"></a>
+    <p>&copy; 2025 Schedule35</p>
+  </footer>
+
+
+<script>
+(function () {
+  const canvas = document.getElementById('mycelium-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let W, H;
+  let hyphae = [];
+  let nodes  = [];   // glowing spore nodes
+  const MAX_HYPHAE  = 280;
+  const GROW_SPEED  = 1.4;
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // isBright: thicker "main vein" threads like the green ones in the reference
+  function spawnHypha(x, y, angle, width, depth, isBright) {
+    const baseAlpha = isBright
+      ? 0.55 + Math.random() * 0.25
+      : 0.12 + Math.random() * 0.10;
+    return {
+      pts: [{ x, y }],
+      angle,
+      width,
+      depth,
+      isBright,
+      length: 0,
+      maxLength: depth === 0
+        ? (isBright ? 280 + Math.random() * 300 : 180 + Math.random() * 220)
+        : (isBright ? 100 + Math.random() * 120  : 50  + Math.random() * 80),
+      speed: GROW_SPEED * (1 - depth * 0.08),
+      // More chaotic direction changes like the reference
+      wobble: (Math.random() - 0.5) * 0.04,
+      branchDist: isBright
+        ? 28 + Math.random() * 35
+        : 18 + Math.random() * 28,
+      branched: false,
+      done: false,
+      alpha: baseAlpha,
+      fadeAlpha: baseAlpha,
+      dying: false
+    };
+  }
+
+  function addSporeNode(x, y, bright) {
+    nodes.push({
+      x, y,
+      r: bright ? 2.2 + Math.random() * 2.0 : 1.0 + Math.random() * 1.2,
+      alpha: bright ? 0.85 + Math.random() * 0.15 : 0.3 + Math.random() * 0.2,
+      fadeAlpha: 0,
+      bright,
+      dying: false,
+      dead: false
+    });
+    if (nodes.length > 220) nodes.shift();
+  }
+
+  function seedCanvas() {
+    hyphae = []; nodes = [];
+    // A few bright main veins + many faint background threads
+    for (let i = 0; i < 6; i++) {
+      hyphae.push(spawnHypha(
+        Math.random() * W, Math.random() * H,
+        Math.random() * Math.PI * 2,
+        1.4 + Math.random() * 0.6, 0, true
+      ));
+    }
+    for (let i = 0; i < 16; i++) {
+      hyphae.push(spawnHypha(
+        Math.random() * W, Math.random() * H,
+        Math.random() * Math.PI * 2,
+        0.5 + Math.random() * 0.4, 0, false
+      ));
+    }
+  }
+  seedCanvas();
+
+  function update() {
+    const activeBright = hyphae.filter(h => !h.done && h.isBright && h.depth === 0).length;
+    const activeFaint  = hyphae.filter(h => !h.done && !h.isBright && h.depth === 0).length;
+
+    if (activeBright < 4 && Math.random() < 0.03) {
+      hyphae.push(spawnHypha(Math.random() * W, Math.random() * H, Math.random() * Math.PI * 2, 1.4, 0, true));
+    }
+    if (activeFaint < 12 && Math.random() < 0.06) {
+      hyphae.push(spawnHypha(Math.random() * W, Math.random() * H, Math.random() * Math.PI * 2, 0.5, 0, false));
+    }
+
+    for (const h of hyphae) {
+      if (h.dying) {
+        h.fadeAlpha -= 0.0006;
+        if (h.fadeAlpha <= 0) h.dead = true;
+        continue;
+      }
+      if (h.done) continue;
+
+      // Organic wobble — more erratic for fine threads like the reference
+      const jitter = h.isBright ? 0.022 : 0.038;
+      h.angle += h.wobble + (Math.random() - 0.5) * jitter;
+      // Occasional sharp bend (like real hyphae)
+      if (Math.random() < 0.004) h.angle += (Math.random() - 0.5) * 0.6;
+
+      const last = h.pts[h.pts.length - 1];
+      const nx = last.x + Math.cos(h.angle) * h.speed;
+      const ny = last.y + Math.sin(h.angle) * h.speed;
+      h.pts.push({ x: nx, y: ny });
+      h.length += h.speed;
+
+      // Branch — can branch multiple times along a single thread
+      if (h.length >= h.branchDist * (h.branched ? 2 : 1) && h.depth < 5 && hyphae.length < MAX_HYPHAE) {
+        h.branched = true;
+        h.branchDist += 20 + Math.random() * 30; // next branch point
+
+        const spread = 0.3 + Math.random() * 0.55;
+        const childBright = h.isBright && Math.random() > 0.4;
+
+        hyphae.push(spawnHypha(nx, ny, h.angle + spread,
+          h.width * 0.72, h.depth + 1, childBright));
+
+        if (Math.random() > 0.45) {
+          hyphae.push(spawnHypha(nx, ny, h.angle - spread * 0.85,
+            h.width * 0.65, h.depth + 1, false));
+        }
+
+        // Spore node at branch point
+        if (h.isBright || Math.random() > 0.6) {
+          addSporeNode(nx, ny, h.isBright && Math.random() > 0.3);
+        }
+      }
+
+      if (h.length >= h.maxLength || nx < -100 || nx > W + 100 || ny < -100 || ny > H + 100) {
+        h.done = true;
+        h.fadeAlpha = h.alpha;
+        setTimeout(() => { h.dying = true; }, 3500 + Math.random() * 5000);
+      }
+    }
+
+    // Fade spore nodes
+    for (const n of nodes) {
+      if (n.dying) {
+        n.fadeAlpha -= 0.001;
+        if (n.fadeAlpha <= 0) n.dead = true;
+      }
+    }
+
+    hyphae = hyphae.filter(h => !h.dead);
+    nodes  = nodes.filter(n => !n.dead);
+  }
+
+  function drawHypha(h) {
+    const alpha = h.dying ? h.fadeAlpha : h.alpha;
+    if (alpha <= 0 || h.pts.length < 2) return;
+
+    // Bright threads: use the beige highlight colour; faint threads: dark
+    const r = h.isBright ? 0   : 0;
+    const g = h.isBright ? 0   : 0;
+    const b = h.isBright ? 0   : 0;
+    const a = alpha.toFixed(3);
+
+    ctx.beginPath();
+    ctx.moveTo(h.pts[0].x, h.pts[0].y);
+    for (let i = 1; i < h.pts.length - 1; i++) {
+      const mx = (h.pts[i].x + h.pts[i + 1].x) / 2;
+      const my = (h.pts[i].y + h.pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(h.pts[i].x, h.pts[i].y, mx, my);
+    }
+    ctx.lineTo(h.pts[h.pts.length - 1].x, h.pts[h.pts.length - 1].y);
+
+    if (h.isBright) {
+      // Simulate glow with layered strokes — no ctx.filter (much faster)
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = `rgba(253,245,170,${(alpha * 0.07).toFixed(3)})`;
+      ctx.lineWidth = h.width * 9;
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(253,245,170,${(alpha * 0.12).toFixed(3)})`;
+      ctx.lineWidth = h.width * 5;
+      ctx.stroke();
+      // Crisp bright thread on top
+      ctx.strokeStyle = `rgba(253,245,170,${a})`;
+    } else {
+      ctx.strokeStyle = `rgba(0,0,0,${a})`;
+    }
+    ctx.lineWidth = h.width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+
+  function drawNodes() {
+    for (const n of nodes) {
+      const alpha = n.dying ? n.fadeAlpha : n.alpha;
+      if (alpha <= 0) continue;
+
+      if (n.bright) {
+        // Outer glow rings — no ctx.filter
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r * 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253,245,170,${(alpha * 0.06).toFixed(3)})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253,245,170,${(alpha * 0.15).toFixed(3)})`;
+        ctx.fill();
+        // Core dot
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253,245,170,${alpha.toFixed(3)})`;
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,0,0,${(alpha * 0.5).toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Draw faint background threads first, then bright veins on top
+    for (const h of hyphae) if (!h.isBright) drawHypha(h);
+    for (const h of hyphae) if ( h.isBright) drawHypha(h);
+    drawNodes();
+  }
+
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
