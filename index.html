@@ -3,492 +3,693 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SWARM</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <title>José Sanches Lemos — Personal Trainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: "Inter", sans-serif; background: #58A0C8; color: #000; line-height: 1.4; }
+    :root {
+      --bg: #0D0D0D;
+      --surface: #181818;
+      --border: #2A2A2A;
+      --accent: #E8431A;
+      --text: #FFFFFF;
+      --muted: #888888;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 68px; background: rgba(88,160,200,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #000; }
-    .nav-logo { height: 42px; width: auto; display: block; }
-    .nav-links { display: flex; gap: 36px; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: #000; text-decoration: none; }
-    .nav-cta { background: #000; color: #FDF5AA !important; padding: 10px 24px; border-radius: 14px; font-weight: 700 !important; text-decoration: none; font-size: 14px; }
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px; height: 72px;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--text); }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 10px 24px; border-radius: 8px;
+      font-weight: 700 !important; font-size: 14px !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85 !important; color: #fff !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
 
-    .hero-wrap { position: relative; min-height: 100vh; overflow: hidden; }
-    #mycelium-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; will-change: transform; }
-    .hero { position: relative; z-index: 1; min-height: 100vh; padding: 140px 64px 100px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-    .hero h1 { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; line-height: 1.05; letter-spacing: 0em; color: #000; margin-bottom: 32px; max-width: 760px; text-align: center; }
-    .hero h1 em { font-style: italic; color: #FDF5AA; }
-    .hero-btns { display: flex; gap: 16px; margin-bottom: 56px; flex-wrap: wrap; }
-    .btn-primary { background: #000; color: #FDF5AA; border: 2px solid #000; border-radius: 14px; padding: 16px 36px; font-size: 16px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; display: inline-block; transition: opacity 0.2s ease, transform 0.2s ease; }
-    .btn-primary:hover { opacity: 0.8; transform: translateY(-2px); }
-    .btn-outline { background: transparent; color: #000; border: 2px solid #000; border-radius: 14px; padding: 16px 36px; font-size: 16px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; }
-    .btn-outline:hover { background: rgba(0,0,0,0.06); transform: translateY(-2px); }
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 64px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80');
+      background-size: cover; background-position: center;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(13,13,13,0.70) 0%, rgba(13,13,13,0.88) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px); font-weight: 900;
+      line-height: 1.0; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 28px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.7;
+      max-width: 560px; margin: 0 auto 48px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 8px; padding: 16px 36px;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none; display: inline-block;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 8px; padding: 16px 36px;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
 
-    .about-section { background: #FDF5AA; padding: 140px 64px; border-top: 1px solid #000; border-bottom: 1px solid #000; text-align: center; }
-    .about-inner { max-width: 900px; margin: 0 auto; }
-    .about-block { display: flex; flex-direction: column; gap: 12px; }
-    .about-block-label { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; letter-spacing: 0em; line-height: 1.0; color: #000; margin: 0 auto; }
-    .about-block p { font-size: 20px; line-height: 1.65; color: #000; opacity: 0.7; white-space: pre-line; margin-top: 8px; }
-    .about-photo { margin-top: 64px; width: 100%; border-radius: 20px; border: 2px solid #000; overflow: hidden; }
-    .about-photo img { width: 100%; height: auto; display: block; }
+    /* SECTION SHELL */
+    section { padding: 120px 64px; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; display: block;
+    }
+    .section-title {
+      font-size: clamp(36px, 5vw, 60px); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.05;
+      color: var(--text);
+    }
 
-    .marquee-band { background: #000; color: #FDF5AA; padding: 20px 0; overflow: hidden; white-space: nowrap; border-top: 1px solid #000; border-bottom: 1px solid #000; }
-    .marquee-inner { display: inline-block; animation: marquee 20s linear infinite; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    /* ABOUT */
+    .about-section { background: var(--bg); border-top: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 64px; }
+    .about-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; display: block; }
+    .about-text p { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 24px; }
+    .about-badges { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+    .badge {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .badge-icon { font-size: 20px; flex-shrink: 0; }
+    .badge-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .badge-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    .shift-section { background: #FDF5AA; padding: 120px 64px; text-align: center; }
-    .section-eyebrow { font-family: "Instrument Serif", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; text-align: center; }
-    .section-heading { font-family: "Instrument Serif", sans-serif; font-size: clamp(40px, 6vw, 72px); font-weight: 900; letter-spacing: 0em; color: #000; margin-bottom: 96px; text-align: center; }
-    .benefit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 96px; padding-bottom: 96px; border-bottom: 2px solid rgba(0,0,0,0.12); text-align: left; }
-    .benefit-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .benefit-row.reverse { direction: rtl; }
-    .benefit-row.reverse > * { direction: ltr; }
-    .benefit-num { font-family: "Instrument Serif", sans-serif; font-size: 80px; font-weight: 900; color: #000; opacity: 0.1; line-height: 1; margin-bottom: -16px; display: block; }
-    .benefit-name { font-family: "Instrument Serif", sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 20px; color: #000; }
-    .benefit-desc { font-size: 17px; color: #000; opacity: 0.65; line-height: 1.7; max-width: 420px; }
-    .benefit-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; border: 2px solid #000; display: block; }
+    /* SERVICES */
+    .services-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 64px; }
+    .pricing-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 40px; display: flex; flex-direction: column;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #1a0e0a 0%, #0D0D0D 100%);
+    }
+    .card-badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--accent); color: #fff;
+      padding: 5px 12px; border-radius: 100px;
+      margin-bottom: 20px; align-self: flex-start;
+    }
+    .card-title { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .card-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 32px; }
+    .card-price { margin-bottom: 32px; }
+    .price-amount { font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+    .price-unit { font-size: 15px; color: var(--muted); margin-top: 4px; }
+    .price-tiers { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .price-tier {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px;
+    }
+    .tier-label { font-size: 14px; color: rgba(255,255,255,0.8); font-weight: 500; }
+    .tier-price { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; margin-left: 16px; }
+    .tier-note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .card-includes { margin-bottom: 36px; }
+    .card-includes-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .include-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-size: 14px; color: rgba(255,255,255,0.75); }
+    .include-item::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .included-note {
+      padding: 14px 16px; background: rgba(232,67,26,0.08);
+      border: 1px solid rgba(232,67,26,0.2); border-radius: 8px;
+      font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .included-note strong { color: var(--accent); }
 
-    .team-section { background: #58A0C8; padding: 120px 64px; border-top: 1px solid #000; border-bottom: 1px solid #000; text-align: center; }
-    .team-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 72px; max-width: 600px; margin-left: auto; margin-right: auto; }
-    .team-card { background: #FDF5AA; border: 2px solid #000; border-radius: 24px; overflow: hidden; }
-    .team-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #000; }
-    .team-card-body { padding: 36px; text-align: left; }
-    .team-card h3 { font-family: "Instrument Serif", sans-serif; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .team-role { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; margin-bottom: 20px; display: block; }
-    .team-card p { font-size: 15px; opacity: 0.7; line-height: 1.75; }
+    /* HOW IT WORKS */
+    .how-section { background: var(--bg); border-top: 1px solid var(--border); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+    .step { padding: 48px 40px; background: var(--surface); border: 1px solid var(--border); }
+    .step:first-child { border-radius: 16px 0 0 16px; }
+    .step:last-child { border-radius: 0 16px 16px 0; }
+    .step-num {
+      font-size: 72px; font-weight: 900; letter-spacing: -0.04em;
+      color: rgba(232,67,26,0.2); line-height: 1; margin-bottom: 24px;
+    }
+    .step-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .step-desc { font-size: 15px; color: var(--muted); line-height: 1.7; }
 
-    .pivot-section { background: #000; padding: 140px 64px; border-bottom: 1px solid #000; text-align: center; }
-    .pivot-section .pivot-eyebrow { font-family: "Instrument Serif", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #58A0C8; margin-bottom: 32px; display: block; }
-    .pivot-section h2 { font-family: "Instrument Serif", sans-serif; font-size: clamp(52px, 9vw, 112px); font-weight: 900; line-height: 1.0; letter-spacing: 0em; color: #FDF5AA; max-width: 1000px; margin: 0 auto; }
-    .pivot-section h2 em { font-style: normal; color: #58A0C8; }
-    .pivot-section p { font-size: 20px; color: #FDF5AA; opacity: 0.6; margin-top: 40px; max-width: 900px; line-height: 1.65; margin-left: auto; margin-right: auto; }
+    /* GOALS */
+    .goals-section { background: var(--accent); padding: 80px 64px; }
+    .goals-inner { max-width: 1160px; margin: 0 auto; }
+    .goals-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-bottom: 48px; display: block;
+    }
+    .goals-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: rgba(255,255,255,0.15);
+      border-radius: 12px; overflow: hidden;
+    }
+    .goal-item { padding: 40px 32px; background: var(--accent); }
+    .goal-icon { font-size: 28px; margin-bottom: 16px; }
+    .goal-title { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.3; }
 
-    .products-section { background: #FDF5AA; padding: 120px 64px; border-top: 1px solid #000; }
-    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
-    .product-card { background: #58A0C8; border: 2px solid #000; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-    .product-img-wrap { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 1px solid #000; }
-    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-img-wrap img.zoom-out { transform: scale(0.85); transform-origin: center center; }
-    .product-img-wrap.bg-white { background: #fff; }
-    .product-info { padding: 28px; flex: 1; text-align: left; }
-    .product-name { font-family: "Instrument Serif", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .product-desc { font-size: 15px; line-height: 1.65; opacity: 0.7; }
+    /* TESTIMONIALS */
+    .testimonials-section { background: var(--surface); border-top: 1px solid var(--border); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+    .testimonial-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; }
+    .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+    .testimonial-text { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.75; margin-bottom: 28px; font-style: italic; flex: 1; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .author-name { font-size: 15px; font-weight: 700; }
+    .author-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .cta-section { background: #000; padding: 160px 64px; text-align: center; border-top: 1px solid #000; }
-    .cta-section .section-eyebrow { color: #58A0C8; }
-    .cta-section h2 { font-family: "Instrument Serif", sans-serif; font-size: clamp(48px, 8vw, 96px); font-weight: 900; line-height: 1.0; letter-spacing: 0em; color: #FDF5AA; margin-bottom: 28px; }
-    .cta-section h2 .blue { color: #58A0C8; }
-    .cta-section p { font-size: 18px; color: #FDF5AA; opacity: 0.6; margin-bottom: 52px; line-height: 1.6; }
-    .btn-cta-large { display: inline-block; background: #FDF5AA; color: #000; border: 2px solid #000; border-radius: 14px; padding: 22px 64px; font-size: 18px; font-weight: 700; font-family: "Inter", sans-serif; text-decoration: none; transition: opacity 0.2s ease, transform 0.2s ease; }
-    .btn-cta-large:hover { opacity: 0.85; transform: translateY(-2px); }
-    .nav-cta { transition: opacity 0.2s ease, transform 0.2s ease; }
-    .nav-cta:hover { opacity: 0.8; transform: translateY(-1px); }
+    /* FAQ */
+    .faq-section { background: var(--bg); border-top: 1px solid var(--border); }
+    .faq-list { margin-top: 64px; max-width: 800px; }
+    .faq-item { border-top: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+    .faq-question {
+      width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+      padding: 28px 0; display: flex; justify-content: space-between; align-items: center;
+      font-size: 17px; font-weight: 600; color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-question.open { color: var(--accent); }
+    .faq-icon { font-size: 22px; color: var(--muted); flex-shrink: 0; margin-left: 24px; transition: transform 0.25s; line-height: 1; }
+    .faq-question.open .faq-icon { transform: rotate(45deg); color: var(--accent); }
+    .faq-answer { overflow: hidden; max-height: 0; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .faq-answer.open { max-height: 400px; padding-bottom: 28px; }
+    .faq-answer p { font-size: 16px; color: var(--muted); line-height: 1.8; }
 
-    footer { background: #FDF5AA; border-top: 1px solid #000; padding: 48px 64px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-    .footer-logo { height: 42px; width: auto; display: block; }
-    footer p { font-size: 13px; opacity: 0.5; }
+    /* CONTACT */
+    .contact-section { background: var(--surface); border-top: 1px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+    .contact-info h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .contact-info p { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+    .contact-detail { display: flex; align-items: center; gap: 12px; font-size: 15px; color: rgba(255,255,255,0.7); }
+    .contact-detail a { color: inherit; text-decoration: none; }
+    .contact-detail a:hover { color: var(--accent); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px;
+      font-size: 15px; color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 140px; }
+    .form-submit {
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px; padding: 16px 36px;
+      font-size: 15px; font-weight: 700; font-family: "Space Grotesk", sans-serif;
+      cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
 
-    @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-      .hero { padding: 120px 24px 80px; }
-      .shift-section, .team-section, .products-section, .cta-section, .pivot-section, .about-section { padding: 80px 24px; }
-      .benefit-row { grid-template-columns: 1fr; gap: 32px; direction: ltr !important; }
-      .products-grid { grid-template-columns: 1fr; }
-      footer { padding: 40px 24px; }
+    /* FOOTER */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 48px 64px; display: flex;
+      align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-name { font-size: 15px; font-weight: 700; }
+    .footer-name span { color: var(--accent); }
+    footer p { font-size: 13px; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; height: 60px; }
+      .nav-links {
+        display: none; flex-direction: column; gap: 20px;
+        position: absolute; top: 60px; left: 0; right: 0;
+        background: rgba(13,13,13,0.98); padding: 28px 24px;
+        border-bottom: 1px solid var(--border); z-index: 200;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      section { padding: 80px 24px; }
+      .goals-section { padding: 64px 24px; }
+      .hero { padding: 100px 24px 80px; }
+      .hero h1 { font-size: clamp(38px, 10vw, 64px); }
+      .hero-sub { font-size: 16px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img { aspect-ratio: 3/2; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .steps-grid { grid-template-columns: 1fr; gap: 2px; }
+      .step:first-child { border-radius: 16px 16px 0 0; }
+      .step:last-child { border-radius: 0 0 16px 16px; }
+      .step:not(:first-child):not(:last-child) { border-radius: 0; }
+
+      .goals-grid { grid-template-columns: 1fr 1fr; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="#"><img src="img/s35logo.png" alt="SWARM" class="nav-logo"></a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#artist">The Artist</a>
-      <a href="#shift">The Shift</a>
-      <a href="#products">Products</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero-wrap">
-    <canvas id="mycelium-canvas"></canvas>
-    <section class="hero">
-      <h1>The world was never ours to <em>control.</em></h1>
-      <div class="hero-btns">
-        <a href="https://www.schedule35.co?el=livewebsite&trafficsource=Warden" class="btn-primary">Explore Schedule35</a>
-      </div>
-    </section>
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">JSL<span>.</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="#about" onclick="closeNav()">About</a>
+    <a href="#services" onclick="closeNav()">Services</a>
+    <a href="#faq" onclick="closeNav()">FAQ</a>
+    <a href="#contact" onclick="closeNav()" class="nav-cta">Get Started</a>
   </div>
-
-  <!-- ABOUT -->
-  <section class="about-section" id="about">
-    <div class="about-inner">
-      <div class="about-block">
-        <span class="about-block-label">About The Warden</span>
-        <p>Before humans paved over everything, the world ran on something older. Beneath forests, rivers, and roots, a vast network connected all life.</p>
-        <p>At the center of it was one role: The Warden.</p>
-        <p>He manages what grows, what spreads, and what gets cut off. Because when one part of the system takes too much, everything else pays for it. This is the story of the man responsible for holding that line. And what happens when the system starts pushing back.</p>
-      </div>
-      <div class="about-photo">
-        <img src="img/thewarden.jpg" alt="The Warden">
-      </div>
-    </div>
-  </section>
-
-  <!-- THE ARTIST -->
-  <section class="team-section" id="artist">
-    <div style="max-width:1200px;margin:0 auto">
-      <p class="section-eyebrow">The Person Behind It</p>
-      <h2 class="section-heading" style="margin-bottom:0">The Artist.</h2>
-      <div class="team-grid">
-        <div class="team-card">
-          <img src="img/halswanson.jpg" alt="Hal Swanson">
-          <div class="team-card-body">
-            <h3>Hal Swanson</h3>
-            <span class="team-role">Director, Writer &amp; Actor</span>
-            <p>Hal Swanson is an independent director, writer, and actor. He works in animation, sound, and interactive storytelling. He creates immersive worlds of storytelling, blending natural phenomena with speculative fiction. SWARM is a serialized animated project by Swanson, which received much online attention for its unique visual style and storytelling. Swanson works independently on his projects, from start to finish, including writing, voice acting, and sound design.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PIVOT -->
-  <section class="pivot-section">
-    <div style="max-width:1200px;margin:0 auto">
-      <span class="pivot-eyebrow">The Research</span>
-      <h2>Backed by science.</h2>
-      <p>Research from institutions like Johns Hopkins University School of Medicine has shown that psilocybin produces measurable changes in brain connectivity and has been studied for its effects on mood, cognition, and emotional flexibility. Findings published in journals like JAMA Psychiatry report significant improvements in depressive symptoms under controlled conditions.</p>
-      <p>We didn't invent the mechanism. We built around it, with precise, consistent dosing for people who want to think differently and actually feel the shift.</p>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee-band">
-    <div class="marquee-inner">
-      &#127812; Mental Clarity &nbsp;&#10022;&nbsp; Deeper Connections &nbsp;&#10022;&nbsp; Balances Mood &nbsp;&#10022;&nbsp; Creativity Boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-      &#127812; Mental Clarity &nbsp;&#10022;&nbsp; Deeper Connections &nbsp;&#10022;&nbsp; Balances Mood &nbsp;&#10022;&nbsp; Creativity Boost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    </div>
-  </div>
-
-  <!-- BENEFITS / THE SHIFT -->
-  <section class="shift-section" id="shift">
-    <div style="max-width:1200px;margin:0 auto">
-      <p class="section-eyebrow">What It Does</p>
-      <h2 class="section-heading">The Shift.</h2>
-      <div class="benefit-row">
-        <img class="benefit-img" src="img/focus.jpg" alt="Mental Clarity">
-        <div>
-          <span class="benefit-num">01</span>
-          <h3 class="benefit-name">Mental Clarity.</h3>
-          <p class="benefit-desc">Your brain feels organized. You're not rereading the same sentence five times. Your brain's nerve growth factor production gets a boost — like a personal trainer, minus the unsolicited advice.</p>
-        </div>
-      </div>
-      <div class="benefit-row reverse">
-        <img class="benefit-img" src="img/connection.jpg" alt="Deeper Connections">
-        <div>
-          <span class="benefit-num">02</span>
-          <h3 class="benefit-name">Deeper Connections.</h3>
-          <p class="benefit-desc">Less scrolling. More eye contact. A calmer nervous system means you can actually show up for the people that matter — without running on empty.</p>
-        </div>
-      </div>
-      <div class="benefit-row">
-        <img class="benefit-img" src="img/mood.jpg" alt="Emotional Balance">
-        <div>
-          <span class="benefit-num">03</span>
-          <h3 class="benefit-name">Emotional Balance.</h3>
-          <p class="benefit-desc">Your mood stays steady. Stress still shows up — it just doesn't run the room. You feel less like a browser with 47 tabs open.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-section">
-    <div style="max-width:900px;margin:0 auto">
-      <p class="section-eyebrow">The Real Deal</p>
-      <h2>The show is from imagination,<br>but the shrooms are <em><span class="blue">legit.</span></em></h2>
-      <p>Precisely dosed. Intentionally made. For people figuring it out in real time.</p>
-      <a href="https://www.schedule35.co?el=livewebsite&trafficsource=Warden" target="_blank" class="btn-cta-large">Explore Schedule35 &#8594;</a>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section class="products-section" id="products">
-    <div style="max-width:1200px;margin:0 auto">
-      <p class="section-eyebrow" style="text-align:center">The Collection</p>
-      <h2 class="section-heading" style="text-align:center;margin-bottom:0">Meet the Products.</h2>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap"><img src="img/capsules.jpg" alt="Capsules"></div>
-          <div class="product-info">
-            <div class="product-name">Capsules</div>
-            <p class="product-desc">Microdose and more. Precise. Measured. Consistent.</p>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap"><img src="img/gummies.jpg" alt="Gummies"></div>
-          <div class="product-info">
-            <div class="product-name">Gummies</div>
-            <p class="product-desc">Deliciously approachable and easy to be consistent.</p>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap bg-white"><img src="img/chocolates.jpg" alt="Chocolates" class="zoom-out"></div>
-          <div class="product-info">
-            <div class="product-name">Chocolates</div>
-            <p class="product-desc">Made for shared moments.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <a href="#"><img src="img/s35logo.png" alt="SWARM" class="footer-logo"></a>
-    <p>&copy; 2025 Schedule35</p>
-  </footer>
-
-
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 <script>
-(function () {
-  const canvas = document.getElementById('mycelium-canvas');
-  const ctx = canvas.getContext('2d');
-
-  let W, H;
-  let hyphae = [];
-  let nodes  = [];   // glowing spore nodes
-  const MAX_HYPHAE  = 280;
-  const GROW_SPEED  = 1.4;
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // isBright: thicker "main vein" threads like the green ones in the reference
-  function spawnHypha(x, y, angle, width, depth, isBright) {
-    const baseAlpha = isBright
-      ? 0.55 + Math.random() * 0.25
-      : 0.12 + Math.random() * 0.10;
-    return {
-      pts: [{ x, y }],
-      angle,
-      width,
-      depth,
-      isBright,
-      length: 0,
-      maxLength: depth === 0
-        ? (isBright ? 280 + Math.random() * 300 : 180 + Math.random() * 220)
-        : (isBright ? 100 + Math.random() * 120  : 50  + Math.random() * 80),
-      speed: GROW_SPEED * (1 - depth * 0.08),
-      // More chaotic direction changes like the reference
-      wobble: (Math.random() - 0.5) * 0.04,
-      branchDist: isBright
-        ? 28 + Math.random() * 35
-        : 18 + Math.random() * 28,
-      branched: false,
-      done: false,
-      alpha: baseAlpha,
-      fadeAlpha: baseAlpha,
-      dying: false
-    };
-  }
-
-  function addSporeNode(x, y, bright) {
-    nodes.push({
-      x, y,
-      r: bright ? 2.2 + Math.random() * 2.0 : 1.0 + Math.random() * 1.2,
-      alpha: bright ? 0.85 + Math.random() * 0.15 : 0.3 + Math.random() * 0.2,
-      fadeAlpha: 0,
-      bright,
-      dying: false,
-      dead: false
-    });
-    if (nodes.length > 220) nodes.shift();
-  }
-
-  function seedCanvas() {
-    hyphae = []; nodes = [];
-    // A few bright main veins + many faint background threads
-    for (let i = 0; i < 6; i++) {
-      hyphae.push(spawnHypha(
-        Math.random() * W, Math.random() * H,
-        Math.random() * Math.PI * 2,
-        1.4 + Math.random() * 0.6, 0, true
-      ));
-    }
-    for (let i = 0; i < 16; i++) {
-      hyphae.push(spawnHypha(
-        Math.random() * W, Math.random() * H,
-        Math.random() * Math.PI * 2,
-        0.5 + Math.random() * 0.4, 0, false
-      ));
-    }
-  }
-  seedCanvas();
-
-  function update() {
-    const activeBright = hyphae.filter(h => !h.done && h.isBright && h.depth === 0).length;
-    const activeFaint  = hyphae.filter(h => !h.done && !h.isBright && h.depth === 0).length;
-
-    if (activeBright < 4 && Math.random() < 0.03) {
-      hyphae.push(spawnHypha(Math.random() * W, Math.random() * H, Math.random() * Math.PI * 2, 1.4, 0, true));
-    }
-    if (activeFaint < 12 && Math.random() < 0.06) {
-      hyphae.push(spawnHypha(Math.random() * W, Math.random() * H, Math.random() * Math.PI * 2, 0.5, 0, false));
-    }
-
-    for (const h of hyphae) {
-      if (h.dying) {
-        h.fadeAlpha -= 0.0006;
-        if (h.fadeAlpha <= 0) h.dead = true;
-        continue;
-      }
-      if (h.done) continue;
-
-      // Organic wobble — more erratic for fine threads like the reference
-      const jitter = h.isBright ? 0.022 : 0.038;
-      h.angle += h.wobble + (Math.random() - 0.5) * jitter;
-      // Occasional sharp bend (like real hyphae)
-      if (Math.random() < 0.004) h.angle += (Math.random() - 0.5) * 0.6;
-
-      const last = h.pts[h.pts.length - 1];
-      const nx = last.x + Math.cos(h.angle) * h.speed;
-      const ny = last.y + Math.sin(h.angle) * h.speed;
-      h.pts.push({ x: nx, y: ny });
-      h.length += h.speed;
-
-      // Branch — can branch multiple times along a single thread
-      if (h.length >= h.branchDist * (h.branched ? 2 : 1) && h.depth < 5 && hyphae.length < MAX_HYPHAE) {
-        h.branched = true;
-        h.branchDist += 20 + Math.random() * 30; // next branch point
-
-        const spread = 0.3 + Math.random() * 0.55;
-        const childBright = h.isBright && Math.random() > 0.4;
-
-        hyphae.push(spawnHypha(nx, ny, h.angle + spread,
-          h.width * 0.72, h.depth + 1, childBright));
-
-        if (Math.random() > 0.45) {
-          hyphae.push(spawnHypha(nx, ny, h.angle - spread * 0.85,
-            h.width * 0.65, h.depth + 1, false));
-        }
-
-        // Spore node at branch point
-        if (h.isBright || Math.random() > 0.6) {
-          addSporeNode(nx, ny, h.isBright && Math.random() > 0.3);
-        }
-      }
-
-      if (h.length >= h.maxLength || nx < -100 || nx > W + 100 || ny < -100 || ny > H + 100) {
-        h.done = true;
-        h.fadeAlpha = h.alpha;
-        setTimeout(() => { h.dying = true; }, 3500 + Math.random() * 5000);
-      }
-    }
-
-    // Fade spore nodes
-    for (const n of nodes) {
-      if (n.dying) {
-        n.fadeAlpha -= 0.001;
-        if (n.fadeAlpha <= 0) n.dead = true;
-      }
-    }
-
-    hyphae = hyphae.filter(h => !h.dead);
-    nodes  = nodes.filter(n => !n.dead);
-  }
-
-  function drawHypha(h) {
-    const alpha = h.dying ? h.fadeAlpha : h.alpha;
-    if (alpha <= 0 || h.pts.length < 2) return;
-
-    // Bright threads: use the beige highlight colour; faint threads: dark
-    const r = h.isBright ? 0   : 0;
-    const g = h.isBright ? 0   : 0;
-    const b = h.isBright ? 0   : 0;
-    const a = alpha.toFixed(3);
-
-    ctx.beginPath();
-    ctx.moveTo(h.pts[0].x, h.pts[0].y);
-    for (let i = 1; i < h.pts.length - 1; i++) {
-      const mx = (h.pts[i].x + h.pts[i + 1].x) / 2;
-      const my = (h.pts[i].y + h.pts[i + 1].y) / 2;
-      ctx.quadraticCurveTo(h.pts[i].x, h.pts[i].y, mx, my);
-    }
-    ctx.lineTo(h.pts[h.pts.length - 1].x, h.pts[h.pts.length - 1].y);
-
-    if (h.isBright) {
-      // Simulate glow with layered strokes — no ctx.filter (much faster)
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = `rgba(253,245,170,${(alpha * 0.07).toFixed(3)})`;
-      ctx.lineWidth = h.width * 9;
-      ctx.stroke();
-      ctx.strokeStyle = `rgba(253,245,170,${(alpha * 0.12).toFixed(3)})`;
-      ctx.lineWidth = h.width * 5;
-      ctx.stroke();
-      // Crisp bright thread on top
-      ctx.strokeStyle = `rgba(253,245,170,${a})`;
-    } else {
-      ctx.strokeStyle = `rgba(0,0,0,${a})`;
-    }
-    ctx.lineWidth = h.width;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.stroke();
-  }
-
-  function drawNodes() {
-    for (const n of nodes) {
-      const alpha = n.dying ? n.fadeAlpha : n.alpha;
-      if (alpha <= 0) continue;
-
-      if (n.bright) {
-        // Outer glow rings — no ctx.filter
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 4, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(253,245,170,${(alpha * 0.06).toFixed(3)})`;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(253,245,170,${(alpha * 0.15).toFixed(3)})`;
-        ctx.fill();
-        // Core dot
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(253,245,170,${alpha.toFixed(3)})`;
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0,0,0,${(alpha * 0.5).toFixed(3)})`;
-        ctx.fill();
-      }
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    // Draw faint background threads first, then bright veins on top
-    for (const h of hyphae) if (!h.isBright) drawHypha(h);
-    for (const h of hyphae) if ( h.isBright) drawHypha(h);
-    drawNodes();
-  }
-
-  function loop() {
-    update();
-    draw();
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
+  function toggleNav() { document.getElementById('nav-links').classList.toggle('open'); }
+  function closeNav() { document.getElementById('nav-links').classList.remove('open'); }
 </script>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Personal Trainer · Strength &amp; Performance</span>
+    <h1>Train with<br><em>structure.</em><br>Progress with purpose.</h1>
+    <p class="hero-sub">Training well isn't about pushing harder all the time. It's about having structure, direction, and proper guidance.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get Started</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <span class="section-label">About</span>
+    <h2 class="section-title">José Sanches Lemos</h2>
+    <div class="about-grid">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80"
+        alt="Personal trainer coaching a client"
+      >
+      <div class="about-text">
+        <p>I'm a strength and performance coach with years of experience helping people build real, lasting physical capacity — not just short-term results.</p>
+        <p>My approach is simple: remove the confusion, build a clear plan, and give you the structure you need to make consistent progress. Whether you train independently or prefer working alongside me in person, every program is built around you.</p>
+        <p>My role is to organize your training in a clear and efficient way so you can progress safely and consistently — without wasting time or risking injury.</p>
+        <div class="about-badges">
+          <div class="badge">
+            <span class="badge-icon">🎓</span>
+            <div>
+              <div class="badge-text">Certified Personal Trainer</div>
+              <div class="badge-sub">Strength &amp; Conditioning Specialist</div>
+            </div>
+          </div>
+          <div class="badge">
+            <span class="badge-icon">📈</span>
+            <div>
+              <div class="badge-text">Structured Periodization</div>
+              <div class="badge-sub">Evidence-based training cycles &amp; progression</div>
+            </div>
+          </div>
+          <div class="badge">
+            <span class="badge-icon">⭐</span>
+            <div>
+              <div class="badge-text">5.0 Client Rating</div>
+              <div class="badge-sub">Consistent results, consistent feedback</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <span class="section-label">Services &amp; Pricing</span>
+    <h2 class="section-title">Two ways to work together.</h2>
+    <div class="services-grid">
+
+      <!-- In-Person (shown first) -->
+      <div class="pricing-card featured">
+        <span class="card-badge">In-Person</span>
+        <div class="card-title">In-Person Training</div>
+        <div class="card-desc">Direct supervision, hands-on coaching, and technique refinement — plus online coaching built in.</div>
+        <div class="price-tiers">
+          <div class="price-tier">
+            <div>
+              <div class="tier-label">Single Session</div>
+              <div class="tier-note">No commitment required</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tier-price">$100<span style="font-size:13px;font-weight:400;color:var(--muted)">/session</span></div>
+            </div>
+          </div>
+          <div class="price-tier" style="border-color: rgba(232,67,26,0.3);">
+            <div>
+              <div class="tier-label">2× per week</div>
+              <div class="tier-note">6-month commitment · ~$720/mo</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tier-price">$90<span style="font-size:13px;font-weight:400;color:var(--muted)">/session</span></div>
+              <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:3px;">Save $10/session</div>
+            </div>
+          </div>
+          <div class="price-tier" style="border-color: rgba(232,67,26,0.3);">
+            <div>
+              <div class="tier-label">3× per week</div>
+              <div class="tier-note">6-month commitment · ~$1,020/mo</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tier-price">$85<span style="font-size:13px;font-weight:400;color:var(--muted)">/session</span></div>
+              <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:3px;">Save $15/session</div>
+            </div>
+          </div>
+        </div>
+        <div class="included-note">
+          <strong>Online coaching included.</strong> Every in-person package comes with structured programming, weekly adjustments, and ongoing supervision — at no extra cost.
+        </div>
+        <a href="#contact" class="btn-primary" style="text-align:center;">Book In-Person Sessions</a>
+      </div>
+
+      <!-- Online Coaching -->
+      <div class="pricing-card">
+        <span class="card-badge">Online</span>
+        <div class="card-title">Online Coaching</div>
+        <div class="card-desc">Train independently with a well-designed program, professional guidance, and weekly check-ins.</div>
+        <div class="card-price">
+          <div class="price-amount">$400</div>
+          <div class="price-unit">per month · no long-term commitment</div>
+        </div>
+        <div class="card-includes">
+          <div class="card-includes-label">What's included</div>
+          <div class="include-item">Structured training program</div>
+          <div class="include-item">Training cycles and progression planning</div>
+          <div class="include-item">Adjustments based on performance</div>
+          <div class="include-item">Weekly supervision &amp; check-ins</div>
+          <div class="include-item">Support for questions anytime</div>
+          <div class="include-item">Progress monitoring</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="text-align:center;">Start Online Coaching</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <span class="section-label">The Process</span>
+    <h2 class="section-title">How it works.</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Assess</div>
+        <p class="step-desc">We start by understanding your current fitness level, goals, schedule, and training history. No assumptions — everything is built around you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Program</div>
+        <p class="step-desc">You receive a structured, periodized training program with clear progressions. Every session has a purpose — nothing random, nothing wasted.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Progress</div>
+        <p class="step-desc">We monitor your performance weekly, adjust loads and volume as needed, and ensure you're moving forward consistently — session after session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="goals-section">
+  <div class="goals-inner">
+    <span class="goals-label">My goal is to help you</span>
+    <div class="goals-grid">
+      <div class="goal-item">
+        <div class="goal-icon">🛡️</div>
+        <div class="goal-title">Train safely</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">📈</div>
+        <div class="goal-title">Progress consistently</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">🔒</div>
+        <div class="goal-title">Prevent injuries</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">💪</div>
+        <div class="goal-title">Build real strength</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-inner">
+    <span class="section-label">Client Results</span>
+    <h2 class="section-title">What clients say.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"José completely changed how I approach training. For the first time, I have a clear plan and I'm actually making progress week to week. The structure makes all the difference."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Marcus R.</div>
+            <div class="author-meta">Online Coaching · 8 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I'd been going to the gym for years with no real direction. After 3 months with José, my technique improved dramatically and I'm lifting more than I ever thought possible."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AL</div>
+          <div>
+            <div class="author-name">Ana L.</div>
+            <div class="author-meta">In-Person Training · 3 sessions/week</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The weekly check-ins and program adjustments are what set this apart. It doesn't feel like a generic plan — it adapts to how I'm actually performing. Highly recommend."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TC</div>
+          <div>
+            <div class="author-name">Tom C.</div>
+            <div class="author-meta">Online Coaching · 5 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">Common questions.</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What's the difference between online coaching and in-person training?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Online coaching is ideal if you train independently and want a structured program with professional guidance and weekly check-ins. In-person training adds direct, hands-on supervision of your technique, posture, and movement — and it already includes all online coaching benefits.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is there a minimum commitment for online coaching?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Online coaching is billed monthly with no long-term lock-in. For in-person weekly packages (2× or 3× per week), a 6-month commitment is required to access the discounted per-session rate. Single sessions can be booked without any commitment.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need to already be training to work with you?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Both beginners and experienced lifters are welcome. The program is always built around your current level. What matters most is that you're committed to showing up consistently and following a structured approach.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How does online supervision actually work week to week?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Each week you'll receive your updated training plan, and we'll review your logged performance together. You can send video clips of your lifts for form feedback, ask questions anytime, and adjustments are made based on how your body is actually responding — not a fixed template.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Where are in-person sessions held?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Location details are confirmed during the initial consultation. Reach out via the contact form and I'll be in touch with everything you need to get started.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-question.open').forEach(function(q) {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+</script>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Ready to start?</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's build your program.</h3>
+        <p>Fill out the form and I'll get back to you within 24 hours. We'll set up a quick call to understand your goals and figure out the best way to work together.</p>
+        <!-- Replace with José's actual email address -->
+        <div class="contact-detail">
+          <span>📧</span>
+          <a href="mailto:placeholder@example.com">placeholder@example.com</a>
+        </div>
+      </div>
+      <!-- Replace form action with Formspree or similar for production: https://formspree.io -->
+      <form class="contact-form" action="mailto:placeholder@example.com" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="interest">Interested in</label>
+          <input type="text" id="interest" name="interest" placeholder="Online coaching / In-person sessions / Not sure yet">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your goals, current training background, and any questions you have."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">José Sanches Lemos<span>.</span></div>
+  <p>Personal Trainer · Strength &amp; Performance</p>
+  <p>© 2025 José Sanches Lemos. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
